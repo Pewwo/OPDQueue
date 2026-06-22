@@ -1,20 +1,19 @@
 <?php
-// Auto-detect environment
-$is_localhost = ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1');
+// Auto-detect environment (works with ports like :8000 and any local IP)
+$is_localhost = (isset($_SERVER['HTTP_HOST']) && (strpos($_SERVER['HTTP_HOST'], 'localhost') !== false || strpos($_SERVER['HTTP_HOST'], '10.0.') !== false || strpos($_SERVER['HTTP_HOST'], '192.168.') !== false || strpos($_SERVER['HTTP_HOST'], '127.0.0.1') !== false)) || (php_sapi_name() === 'cli') || (php_sapi_name() === 'cli-server');
 
 if ($is_localhost) {
     // 🏠 LOCAL DATABASE SETTINGS
     $host = 'localhost';
     $user = 'root';
     $pass = '';
-    $db = 'hospital_queue'; // Your XAMPP/WAMP DB name
+    $db = 'hospital_queue';
     $port = '3306';
-}
-else {
+} else {
     // 🌐 INFINITYFREE DATABASE SETTINGS
     $host = 'sql206.infinityfree.com';
     $user = 'if0_41481042';
-    $pass = 'W5zpW5qqJQovI'; // <-- MANUALLY REPLACE THIS BEFORE UPLOAD!
+    $pass = 'W5zpW5qqJQovI';
     $db = 'if0_41481042_hospital_queue';
     $port = '3306';
 }
